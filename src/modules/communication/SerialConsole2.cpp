@@ -30,7 +30,6 @@ using std::string;
 #define min_probe_voltage_checksum		CHECKSUM("min_probe_voltage")
 #define max_voltage_age_sec_checksum	CHECKSUM("max_voltage_age_sec")
 #define wp_debug_log_checksum			CHECKSUM("debug_log")
-#define baud_rate_setting_checksum 		CHECKSUM("baud_rate")
 #define uart_checksum              		CHECKSUM("uart")
 
 
@@ -50,7 +49,7 @@ SerialConsole2::SerialConsole2() {
 void SerialConsole2::on_module_loaded() {
 
 	this->serial = new mbed::Serial( P0_2, P0_3 );
-    this->serial->baud(THEKERNEL->config->value(uart_checksum, baud_rate_setting_checksum)->as_number(DEFAULT_SERIAL_BAUD_RATE));
+    this->serial->baud(THEKERNEL->config->value(uart_checksum, baud_rate2_setting_checksum)->as_number(115200));
 
     // We want to be called every time a new char is received
     this->serial->attach(this, &SerialConsole2::on_serial_char_received, mbed::Serial::RxIrq);
